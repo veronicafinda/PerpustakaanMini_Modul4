@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun StateDemoScreen(){
     var keyword by rememberSaveable { mutableStateOf("")  }
+    var nama by rememberSaveable { mutableStateOf("") }
     Column(
         modifier = Modifier.padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -30,10 +31,22 @@ fun StateDemoScreen(){
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
+        OutlinedTextField(
+            value = nama,
+            onValueChange = {nama = it},
+            label = {Text("Nama peminjam")},
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+
+        )
         Text("Kata kunci: $keyword")
         Text("Jumlah karakter: ${keyword.length}")
+        Text("Hallo $nama, Anda mencari $keyword")
         Button(onClick = {keyword = ""}) {
             Text("Kosongkan")
+        }
+        Button(onClick = {nama = ""}) {
+            Text("Reset Semua")
         }
     }
 }
