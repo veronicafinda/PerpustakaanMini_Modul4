@@ -17,6 +17,9 @@ class LibraryViewModel : ViewModel() {
     fun updateSearchQuery(query: String) {
         _uiState.update { current -> current.copy(searchQuery = query) }
     }
+    fun toggleOnlyAvailable() {
+        _uiState.update { current -> current.copy(onlyAvailable = !current.onlyAvailable) }
+    }
     fun toggleFavorite(bookId: String) {
         _uiState.update { current ->
             val nextIds = if (bookId in current.favoriteIds) {
