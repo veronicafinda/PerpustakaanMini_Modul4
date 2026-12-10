@@ -11,6 +11,7 @@ data class LibraryUiState(
     val visibleBooks: List<Book>
         get() = books.filter { book ->
             val matchesQuery = book.title.contains(searchQuery, ignoreCase = true) ||
+                    book.title.contains(searchQuery, ignoreCase = true)    ||
                 book.author.contains(searchQuery, ignoreCase = true)
             val matchesAvailability = if (onlyAvailable) book.stock > 0 else true
             matchesQuery && matchesAvailability
