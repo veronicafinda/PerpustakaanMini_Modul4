@@ -45,7 +45,7 @@ private val mainTabs = listOf(
 )
 
 @Composable
-fun LibraryApp(libraryViewModel: LibraryViewModel = viewModel()) {
+fun LibraryApp() {
     val appContext = LocalContext.current.applicationContext
     val repository = remember(appContext) {
         BookRepository(LibraryDatabase.getInstance(appContext).bookDao())
@@ -99,9 +99,9 @@ fun LibraryApp(libraryViewModel: LibraryViewModel = viewModel()) {
                         books = state.visibleBooks,
                         searchQuery = state.searchQuery,
                         favoriteIds = state.favoriteIds,
-                        onQueryChange = libraryViewModel::updateSearchQuery,
+                        onQueryChange = vm::updateSearchQuery,
                         onBookClick = { id -> navController.navigate("detail/$id") },
-                        onToggleFavorite = libraryViewModel::toggleFavorite,
+                        onToggleFavorite = vm::toggleFavorite,
                         onAddBook = { navController.navigate(FORM) }
                     )
                 }
@@ -123,7 +123,7 @@ fun LibraryApp(libraryViewModel: LibraryViewModel = viewModel()) {
                         onBack = { navController.popBackStack() },
                         onEdit = {navController.navigate("form?bookId=$it") },
                         onDelete = {vm.deleteBook(it); navController.popBackStack()},
-                        onToggleFavorite = libraryViewModel::toggleFavorite
+                        onToggleFavorite = vm::toggleFavorite
                     )
                 }
                 composable(
