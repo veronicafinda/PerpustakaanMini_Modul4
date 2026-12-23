@@ -18,7 +18,8 @@ fun HomeScreen(
     totalFavorites: Int,
     onOpenCatalog: () -> Unit,
     onAddBook: () -> Unit,
-    onSeedDemo: () -> Unit
+    onSeedDemo: () -> Unit,
+    onTestNotification: () -> Unit
 ) {
     Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Perpustakaan Mini", style = MaterialTheme.typography.headlineMedium)
@@ -26,6 +27,13 @@ fun HomeScreen(
         Text("Buku favorit: $totalFavorites")
         Button(onClick = onOpenCatalog, modifier = Modifier.fillMaxWidth()) { Text("Lihat Katalog")}
         Button(onClick = onAddBook, modifier = Modifier.fillMaxWidth()) { Text("Tambah Buku")}
+        Button(
+            onClick = onTestNotification,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Uji Notifikasi Lokal")
+        }
+
         if (totalBooks == 0) {
             Button(onClick = onSeedDemo, modifier = Modifier.fillMaxWidth()) {
                 Text("Muat 6 Buku Contoh")
